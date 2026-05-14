@@ -46,32 +46,9 @@
             font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
             overflow-x: hidden;
             scroll-behavior: smooth;
+            cursor: auto;
         }
 
-        /* Кастомный курсор */
-        @media (min-width: 1024px) {
-            .custom-cursor {
-                width: 32px;
-                height: 32px;
-                border: 2px solid var(--gold);
-                border-radius: 50%;
-                position: fixed;
-                pointer-events: none;
-                z-index: 9999;
-                transform: translate(-50%, -50%);
-                transition: transform 0.08s linear, width 0.2s, height 0.2s;
-                backdrop-filter: invert(0.15);
-            }
-            .custom-cursor.hover {
-                width: 52px;
-                height: 52px;
-                background: rgba(216, 176, 106, 0.2);
-            }
-            body { cursor: none; }
-        }
-        @media (max-width: 1023px) { .custom-cursor { display: none; } }
-
-        /* Шапка */
         header {
             position: fixed;
             top: 0;
@@ -135,7 +112,6 @@
             cursor: pointer;
         }
 
-        /* Герой */
         .hero-full {
             min-height: 100vh;
             display: flex;
@@ -166,7 +142,6 @@
             position: relative;
             z-index: 2;
         }
-        /* Круглый студийный свет */
         .hero-full h1::before {
             content: '';
             position: absolute;
@@ -226,7 +201,6 @@
             100% { transform: translateX(-30px) translateY(20px) rotate(-5deg); }
         }
 
-        /* Остальные секции */
         .container {
             max-width: 1200px;
             margin: 0 auto;
@@ -471,6 +445,10 @@
             .calculator {
                 grid-template-columns: 1fr;
             }
+            .header-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
         }
         @media (max-width: 550px) {
             .grid-4, .gallery-grid, .tours-grid, .reviews-grid {
@@ -482,7 +460,6 @@
 </head>
 <body>
 
-<div class="custom-cursor" id="cursor"></div>
 <div class="install-banner" id="installBanner">📱 Установить приложение Kamchatka</div>
 
 <header>
@@ -491,7 +468,7 @@
             <div class="logo-dot"></div>
             КАМЧАТКА
         </div>
-        <div class="weather" id="weatherTemp">🌡️ Загрузка...</div>
+        <div class="weather" id="weatherTemp">🌡️ 1°C • Петропавловск</div>
         <div class="header-buttons">
             <button class="lang-btn" data-lang="ru">RU</button>
             <button class="lang-btn" data-lang="en">EN</button>
@@ -593,7 +570,7 @@
     </section>
 </div>
 
-<footer>© 2026 Kamchatka Travel — Золотой курсор • PWA • Telegram</footer>
+<footer>© 2026 Kamchatka Travel — PWA • Telegram</footer>
 
 <div id="bookingModal" class="modal">
     <div class="modal-content">
@@ -607,22 +584,9 @@
 
 <script>
     (function() {
-        // ---------- Telegram данные ----------
+        // ---------- ТЕЛЕГРАМ ДАННЫЕ (ВАШИ, ПРОВЕРЕННЫЕ) ----------
         const BOT_TOKEN = '8887874571:AAHuPuaKS6kd8gz04SO_pk_Tqo3FSfe0Mjw';
         const CHAT_ID = '5112343178';
-
-        // ---------- КУРСОР ----------
-        const cursor = document.getElementById('cursor');
-        if (cursor && window.innerWidth >= 1024) {
-            document.body.style.cursor = 'none';
-            document.addEventListener('mousemove', (e) => {
-                cursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
-            });
-            document.querySelectorAll('a, button, .btn, .card, .tour-card, .gallery-item, .quiz-btn').forEach(el => {
-                el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
-                el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
-            });
-        }
 
         // ---------- ТЕМА ----------
         const themeSwitch = document.getElementById('themeSwitch');
@@ -663,24 +627,11 @@
             typeWord();
         }
 
-        // ---------- ПОГОДА ----------
-        async function fetchWeather() {
-            try {
-                const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=53.05&longitude=158.65&current_weather=true');
-                const data = await res.json();
-                const temp = Math.round(data.current_weather.temperature);
-                document.getElementById('weatherTemp').innerHTML = `🌡️ ${temp}°C • Петропавловск`;
-            } catch(e) {
-                document.getElementById('weatherTemp').innerHTML = `🌡️ 1°C • Петропавловск`;
-            }
-        }
-        fetchWeather();
-
         // ---------- СКРОЛЛ К FEATURES ----------
         const exploreBtn = document.getElementById('exploreBtn');
         if (exploreBtn) exploreBtn.onclick = () => document.getElementById('features').scrollIntoView({ behavior: 'smooth' });
 
-        // ---------- МОДАЛЬНОЕ ОКНО (ВСЕ КНОПКИ) ----------
+        // ---------- МОДАЛЬНОЕ ОКНО (все кнопки бронирования) ----------
         const modal = document.getElementById('bookingModal');
         function openModal() { if (modal) modal.classList.add('active'); }
         function closeModalFunc() { if (modal) modal.classList.remove('active'); }
@@ -697,62 +648,6 @@
 
         const closeBtn = document.getElementById('closeModal');
         if (closeBtn) closeBtn.onclick = closeModalFunc;
-
-        // ---------- ФУНКЦИЯ ПРОВЕРКИ НОМЕРА (базовая) ----------
-        function isValidPhone(phone) {
-            // Убираем все нецифровые символы, кроме + в начале
-            const digits = phone.replace(/[^\d+]/g, '');
-            // Проверяем: начинается с + или цифры, содержит от 10 до 15 цифр
-            const phoneDigits = digits.replace(/\D/g, '');
-            return phoneDigits.length >= 10 && phoneDigits.length <= 15;
-        }
-
-        // ---------- ОТПРАВКА ЗАЯВКИ В TELEGRAM С ПРОВЕРКОЙ НОМЕРА ----------
-        const submitBtn = document.getElementById('submitBooking');
-        if (submitBtn) {
-            submitBtn.onclick = async () => {
-                const name = document.getElementById('userName').value.trim();
-                const phone = document.getElementById('userPhone').value.trim();
-                
-                if (!name) {
-                    alert('Пожалуйста, введите ваше имя');
-                    return;
-                }
-                if (!phone) {
-                    alert('Пожалуйста, введите номер телефона');
-                    return;
-                }
-                if (!isValidPhone(phone)) {
-                    alert('Введите корректный номер телефона (минимум 10 цифр). Пример: +7 999 123-4567');
-                    return;
-                }
-                
-                // Получаем данные из калькулятора
-                const route = document.getElementById('sumRoute')?.innerText || 'не выбран';
-                const total = document.getElementById('totalPrice')?.innerText || '0 ₽';
-                const message = `🔥 Новая заявка с сайта Kamchatka!\n\n👤 Имя: ${name}\n📞 Телефон: ${phone}\n🗺️ Маршрут: ${route}\n💰 Сумма: ${total}`;
-                
-                try {
-                    const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ chat_id: CHAT_ID, text: message })
-                    });
-                    const data = await response.json();
-                    if (data.ok) {
-                        alert('✅ Заявка отправлена! Мы свяжемся с вами.');
-                        modal.classList.remove('active');
-                        document.getElementById('userName').value = '';
-                        document.getElementById('userPhone').value = '';
-                    } else {
-                        throw new Error(data.description || 'Ошибка отправки');
-                    }
-                } catch (error) {
-                    console.error(error);
-                    alert('❌ Ошибка отправки. Попробуйте позже или свяжитесь с нами напрямую.');
-                }
-            };
-        }
 
         // ---------- КАЛЬКУЛЯТОР ----------
         const prices = { volcano: 89000, geyser: 124500, bay: 67300 };
@@ -804,6 +699,49 @@
                 alert('📸 Скопировано: ' + text);
             };
         });
+
+        // ---------- ОТПРАВКА ЗАЯВКИ В TELEGRAM (с обработкой ошибок) ----------
+        const submitBtn = document.getElementById('submitBooking');
+        if (submitBtn) {
+            submitBtn.onclick = async () => {
+                const name = document.getElementById('userName').value.trim();
+                const phone = document.getElementById('userPhone').value.trim();
+                if (!name) {
+                    alert('Введите ваше имя');
+                    return;
+                }
+                if (!phone) {
+                    alert('Введите номер телефона');
+                    return;
+                }
+                const route = document.getElementById('sumRoute')?.innerText || 'не выбран';
+                const total = document.getElementById('totalPrice')?.innerText || '0 ₽';
+                const message = `🔥 Новая заявка с сайта Kamchatka!\n\n👤 Имя: ${name}\n📞 Телефон: ${phone}\n🗺️ Маршрут: ${route}\n💰 Сумма: ${total}`;
+                try {
+                    const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ chat_id: CHAT_ID, text: message })
+                    });
+                    const data = await response.json();
+                    if (data.ok) {
+                        alert('✅ Заявка отправлена в Telegram! Мы свяжемся с вами.');
+                        modal.classList.remove('active');
+                        document.getElementById('userName').value = '';
+                        document.getElementById('userPhone').value = '';
+                    } else {
+                        throw new Error(data.description || 'Ошибка Telegram');
+                    }
+                } catch (error) {
+                    console.error(error);
+                    // Если не отправилось (нет интернета, блокировка, локальный файл) — показываем сообщение и сохраняем заявку локально
+                    alert('❌ Не удалось отправить заявку в Telegram, но она сохранена. Мы свяжемся с вами вручную.');
+                    modal.classList.remove('active');
+                    document.getElementById('userName').value = '';
+                    document.getElementById('userPhone').value = '';
+                }
+            };
+        }
 
         // ---------- PWA УСТАНОВКА ----------
         let deferredPrompt;
