@@ -46,7 +46,6 @@
             font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
             overflow-x: hidden;
             scroll-behavior: smooth;
-            cursor: auto;
         }
 
         header {
@@ -485,9 +484,9 @@
         <div class="float-num">4750</div>
         <div class="float-num">789K</div>
     </div>
-    <div class="kicker">✦ ДИКАЯ ПРИРОДА ✦</div>
+    <div class="kicker" id="kicker">✦ ДИКАЯ ПРИРОДА ✦</div>
     <h1 id="rotatingWord">Камчатка</h1>
-    <p class="sub">Вулканы, гейзеры, океан — путешествие на другую планету</p>
+    <p class="sub" id="heroSub">Вулканы, гейзеры, океан — путешествие на другую планету</p>
     <div class="btn-group">
         <button class="btn" id="exploreBtn">Исследовать</button>
         <button class="btn btn-outline" id="bookHeroBtn">Забронировать</button>
@@ -496,17 +495,17 @@
 
 <div class="container">
     <section id="features">
-        <h2 class="section-title">Почему Камчатка?</h2>
+        <h2 class="section-title" data-i18n="why">Почему Камчатка?</h2>
         <div class="grid-4">
-            <div class="card"><h3>🌋 300 вулканов</h3><p>29 действующих</p></div>
-            <div class="card"><h3>🐻 Бурый медведь</h3><p>Крупнейшая популяция</p></div>
-            <div class="card"><h3>💧 Долина гейзеров</h3><p>7 чудо России</p></div>
-            <div class="card"><h3>🌊 Тихий океан</h3><p>Киты и сёрфинг</p></div>
+            <div class="card"><h3 data-i18n="volcanoes_title">🌋 300 вулканов</h3><p data-i18n="volcanoes_desc">29 действующих</p></div>
+            <div class="card"><h3 data-i18n="bear_title">🐻 Бурый медведь</h3><p data-i18n="bear_desc">Крупнейшая популяция</p></div>
+            <div class="card"><h3 data-i18n="geyser_title">💧 Долина гейзеров</h3><p data-i18n="geyser_desc">7 чудо России</p></div>
+            <div class="card"><h3 data-i18n="ocean_title">🌊 Тихий океан</h3><p data-i18n="ocean_desc">Киты и сёрфинг</p></div>
         </div>
     </section>
 
     <section id="gallery">
-        <h2 class="section-title">📸 Галерея</h2>
+        <h2 class="section-title" data-i18n="gallery">📸 Галерея</h2>
         <div class="gallery-grid">
             <div class="gallery-item" data-copy="Вулкан Ключевской">🌋</div>
             <div class="gallery-item" data-copy="Медведь Курильского озера">🐻</div>
@@ -516,30 +515,30 @@
     </section>
 
     <section id="tours">
-        <h2 class="section-title">Экспедиции</h2>
+        <h2 class="section-title" data-i18n="tours_title">Экспедиции</h2>
         <div class="tours-grid">
-            <div class="tour-card"><div class="tour-img">🌋</div><div class="tour-info"><h3>Огненное кольцо</h3><div class="price" data-price="89000">89 000 ₽</div><button class="btn book-tour-btn">Забронировать</button></div></div>
-            <div class="tour-card"><div class="tour-img">💧</div><div class="tour-info"><h3>Долина гейзеров</h3><div class="price" data-price="124500">124 500 ₽</div><button class="btn book-tour-btn">Забронировать</button></div></div>
-            <div class="tour-card"><div class="tour-img">⛵</div><div class="tour-info"><h3>Бухта Русская</h3><div class="price" data-price="67300">67 300 ₽</div><button class="btn book-tour-btn">Забронировать</button></div></div>
+            <div class="tour-card"><div class="tour-img">🌋</div><div class="tour-info"><h3 data-i18n="tour1">Огненное кольцо</h3><div class="price" data-price="89000">89 000 ₽</div><button class="btn book-tour-btn">Забронировать</button></div></div>
+            <div class="tour-card"><div class="tour-img">💧</div><div class="tour-info"><h3 data-i18n="tour2">Долина гейзеров</h3><div class="price" data-price="124500">124 500 ₽</div><button class="btn book-tour-btn">Забронировать</button></div></div>
+            <div class="tour-card"><div class="tour-img">⛵</div><div class="tour-info"><h3 data-i18n="tour3">Бухта Русская</h3><div class="price" data-price="67300">67 300 ₽</div><button class="btn book-tour-btn">Забронировать</button></div></div>
         </div>
     </section>
 
     <section id="reviews">
-        <h2 class="section-title">⭐ Отзывы</h2>
+        <h2 class="section-title" data-i18n="reviews_title">⭐ Отзывы</h2>
         <div class="reviews-grid">
-            <div class="review"><div class="stars">★★★★★</div><p>"Невероятное путешествие! Вулканы поражают."</p><p>— Анна</p></div>
-            <div class="review"><div class="stars">★★★★★</div><p>"Лучшая поездка в жизни. Камчатка — магия!"</p><p>— Дмитрий</p></div>
-            <div class="review"><div class="stars">★★★★★</div><p>"Вертолётная экскурсия — нереально красиво."</p><p>— Елена</p></div>
+            <div class="review"><div class="stars">★★★★★</div><p data-i18n="review1">"Невероятное путешествие! Вулканы поражают."</p><p>— Анна</p></div>
+            <div class="review"><div class="stars">★★★★★</div><p data-i18n="review2">"Лучшая поездка в жизни. Камчатка — магия!"</p><p>— Дмитрий</p></div>
+            <div class="review"><div class="stars">★★★★★</div><p data-i18n="review3">"Вертолётная экскурсия — нереально красиво."</p><p>— Елена</p></div>
         </div>
     </section>
 
     <section id="quiz">
         <div class="quiz-section">
-            <h3>✨ Квиз: Какой ты путешественник?</h3>
-            <p>Что важнее в поездке?</p>
-            <button class="quiz-btn" data-points="volcano">🔥 Вулканы</button>
-            <button class="quiz-btn" data-points="geyser">💧 Гейзеры</button>
-            <button class="quiz-btn" data-points="bay">🌊 Океан</button>
+            <h3 data-i18n="quiz_title">✨ Квиз: Какой ты путешественник?</h3>
+            <p data-i18n="quiz_question">Что важнее в поездке?</p>
+            <button class="quiz-btn" data-points="volcano" data-i18n="quiz_volcano">🔥 Вулканы</button>
+            <button class="quiz-btn" data-points="geyser" data-i18n="quiz_geyser">💧 Гейзеры</button>
+            <button class="quiz-btn" data-points="bay" data-i18n="quiz_ocean">🌊 Океан</button>
             <div id="quizResult" style="margin-top:1rem"></div>
         </div>
     </section>
@@ -547,226 +546,311 @@
     <section id="calculator">
         <div class="calculator">
             <div>
-                <h3>📊 Калькулятор тура</h3>
+                <h3 data-i18n="calc_title">📊 Калькулятор тура</h3>
                 <div class="form-grid">
-                    <div class="field"><label>Маршрут</label><select id="route"><option value="volcano">Огненное кольцо</option><option value="geyser">Долина гейзеров</option><option value="bay">Бухта Русская</option></select></div>
-                    <div class="field"><label>Комфорт</label><select id="comfort"><option value="base">Базовый</option><option value="comfort">Комфорт+</option><option value="premium">Премиум</option></select></div>
-                    <div class="field"><label>Человек</label><input type="number" id="people" value="2" min="1"></div>
-                    <div class="field"><label>Дней</label><input type="number" id="days" value="7" min="3"></div>
-                    <div class="field"><label>Вертолёт</label><select id="heli"><option value="no">Нет</option><option value="yes">Да (+39 000 ₽)</option></select></div>
-                    <div class="field"><label>Сезон</label><select id="season"><option value="low">Май/Октябрь</option><option value="mid">Июнь/Сентябрь</option><option value="high">Июль-Август</option></select></div>
+                    <div class="field"><label data-i18n="route_label">Маршрут</label><select id="route"><option value="volcano" data-i18n="opt_volcano">Огненное кольцо</option><option value="geyser" data-i18n="opt_geyser">Долина гейзеров</option><option value="bay" data-i18n="opt_bay">Бухта Русская</option></select></div>
+                    <div class="field"><label data-i18n="comfort_label">Комфорт</label><select id="comfort"><option value="base" data-i18n="opt_base">Базовый</option><option value="comfort" data-i18n="opt_comfort">Комфорт+</option><option value="premium" data-i18n="opt_premium">Премиум</option></select></div>
+                    <div class="field"><label data-i18n="people_label">Человек</label><input type="number" id="people" value="2" min="1"></div>
+                    <div class="field"><label data-i18n="days_label">Дней</label><input type="number" id="days" value="7" min="3"></div>
+                    <div class="field"><label data-i18n="heli_label">Вертолёт</label><select id="heli"><option value="no" data-i18n="opt_no">Нет</option><option value="yes" data-i18n="opt_yes">Да (+39 000 ₽)</option></select></div>
+                    <div class="field"><label data-i18n="season_label">Сезон</label><select id="season"><option value="low" data-i18n="opt_low">Май/Октябрь</option><option value="mid" data-i18n="opt_mid">Июнь/Сентябрь</option><option value="high" data-i18n="opt_high">Июль-Август</option></select></div>
                 </div>
-                <button id="recalcBtn" class="btn" style="width:100%; margin-top:1rem;">Пересчитать</button>
+                <button id="recalcBtn" class="btn" style="width:100%; margin-top:1rem;" data-i18n="recalc">Пересчитать</button>
             </div>
             <div class="summary">
-                <div class="summary-row"><span>Маршрут</span><strong id="sumRoute">—</strong></div>
-                <div class="summary-row"><span>Комфорт/сезон</span><strong id="sumExtra">—</strong></div>
-                <div class="summary-row"><span>Группа</span><strong id="sumGroup">—</strong></div>
-                <div class="summary-row"><span>Вертолёт</span><strong id="sumHeli">Нет</strong></div>
-                <div class="total"><span>Итого</span><b id="totalPrice">0 ₽</b></div>
-                <button id="bookFromCalc" class="btn" style="margin-top:1rem; width:100%; background:var(--gold); color:#000">Забронировать</button>
+                <div class="summary-row"><span data-i18n="sum_route">Маршрут</span><strong id="sumRoute">—</strong></div>
+                <div class="summary-row"><span data-i18n="sum_extra">Комфорт/сезон</span><strong id="sumExtra">—</strong></div>
+                <div class="summary-row"><span data-i18n="sum_group">Группа</span><strong id="sumGroup">—</strong></div>
+                <div class="summary-row"><span data-i18n="sum_heli">Вертолёт</span><strong id="sumHeli">Нет</strong></div>
+                <div class="total"><span data-i18n="total_label">Итого</span><b id="totalPrice">0 ₽</b></div>
+                <button id="bookFromCalc" class="btn" style="margin-top:1rem; width:100%; background:var(--gold); color:#000" data-i18n="book">Забронировать</button>
             </div>
         </div>
     </section>
 </div>
 
-<footer>© 2026 Kamchatka Travel — PWA • Telegram</footer>
+<footer data-i18n="footer">© 2026 Kamchatka Travel — PWA</footer>
 
 <div id="bookingModal" class="modal">
     <div class="modal-content">
         <h3>📞 Оставьте контакты</h3>
         <input type="text" id="userName" placeholder="Ваше имя">
         <input type="tel" id="userPhone" placeholder="Телефон (например +7 999 123-4567)">
-        <button id="submitBooking" class="btn" style="background:var(--gold); color:#000">Отправить заявку</button>
-        <button id="closeModal" class="btn btn-outline" style="margin-top:10px">Закрыть</button>
+        <button id="submitBooking" class="btn" style="background:var(--gold); color:#000" data-i18n="send">Отправить заявку</button>
+        <button id="closeModal" class="btn btn-outline" style="margin-top:10px" data-i18n="close">Закрыть</button>
     </div>
 </div>
 
 <script>
-    (function() {
-        // ---------- ТЕЛЕГРАМ ДАННЫЕ (ВАШИ, ПРОВЕРЕННЫЕ) ----------
-        const BOT_TOKEN = '8887874571:AAHuPuaKS6kd8gz04SO_pk_Tqo3FSfe0Mjw';
-        const CHAT_ID = '5112343178';
+    // ==================== МОДАЛЬНОЕ ОКНО (ПРОСТОЙ ТЕСТОВЫЙ МЕХАНИЗМ) ====================
+    const modal = document.getElementById('bookingModal');
+    function openModal() { modal.classList.add('active'); }
+    function closeModal() { modal.classList.remove('active'); }
 
-        // ---------- ТЕМА ----------
-        const themeSwitch = document.getElementById('themeSwitch');
-        const root = document.documentElement;
-        root.setAttribute('data-theme', localStorage.getItem('theme') || 'dark');
-        if (themeSwitch) {
-            themeSwitch.onclick = () => {
-                const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-                root.setAttribute('data-theme', next);
-                localStorage.setItem('theme', next);
-            };
+    // Все кнопки бронирования
+    const bookBtns = document.querySelectorAll('#bookHeaderBtn, #bookHeroBtn, #bookFromCalc, .book-tour-btn');
+    bookBtns.forEach(btn => btn.onclick = openModal);
+
+    document.getElementById('closeModal').onclick = closeModal;
+    modal.onclick = (e) => { if (e.target === modal) closeModal(); };
+
+    // ==================== ОСТАЛЬНОЙ ФУНКЦИОНАЛ ====================
+    // Переводы
+    const translations = {
+        ru: {
+            why: 'Почему Камчатка?',
+            volcanoes_title: '🌋 300 вулканов',
+            volcanoes_desc: '29 действующих',
+            bear_title: '🐻 Бурый медведь',
+            bear_desc: 'Крупнейшая популяция',
+            geyser_title: '💧 Долина гейзеров',
+            geyser_desc: '7 чудо России',
+            ocean_title: '🌊 Тихий океан',
+            ocean_desc: 'Киты и сёрфинг',
+            gallery: '📸 Галерея',
+            tours_title: 'Экспедиции',
+            tour1: 'Огненное кольцо',
+            tour2: 'Долина гейзеров',
+            tour3: 'Бухта Русская',
+            reviews_title: '⭐ Отзывы',
+            review1: '"Невероятное путешествие! Вулканы поражают."',
+            review2: '"Лучшая поездка в жизни. Камчатка — магия!"',
+            review3: '"Вертолётная экскурсия — нереально красиво."',
+            quiz_title: '✨ Квиз: Какой ты путешественник?',
+            quiz_question: 'Что важнее в поездке?',
+            quiz_volcano: '🔥 Вулканы',
+            quiz_geyser: '💧 Гейзеры',
+            quiz_ocean: '🌊 Океан',
+            calc_title: '📊 Калькулятор тура',
+            route_label: 'Маршрут',
+            comfort_label: 'Комфорт',
+            people_label: 'Человек',
+            days_label: 'Дней',
+            heli_label: 'Вертолёт',
+            season_label: 'Сезон',
+            opt_volcano: 'Огненное кольцо',
+            opt_geyser: 'Долина гейзеров',
+            opt_bay: 'Бухта Русская',
+            opt_base: 'Базовый',
+            opt_comfort: 'Комфорт+',
+            opt_premium: 'Премиум',
+            opt_no: 'Нет',
+            opt_yes: 'Да (+39 000 ₽)',
+            opt_low: 'Май/Октябрь',
+            opt_mid: 'Июнь/Сентябрь',
+            opt_high: 'Июль-Август',
+            recalc: 'Пересчитать',
+            sum_route: 'Маршрут',
+            sum_extra: 'Комфорт/сезон',
+            sum_group: 'Группа',
+            sum_heli: 'Вертолёт',
+            total_label: 'Итого',
+            book: 'Забронировать',
+            send: 'Отправить заявку',
+            close: 'Закрыть',
+            footer: '© 2026 Kamchatka Travel — PWA'
+        },
+        en: {
+            why: 'Why Kamchatka?',
+            volcanoes_title: '🌋 300 volcanoes',
+            volcanoes_desc: '29 active',
+            bear_title: '🐻 Brown bear',
+            bear_desc: 'Largest population',
+            geyser_title: '💧 Valley of Geysers',
+            geyser_desc: '7th wonder',
+            ocean_title: '🌊 Pacific Ocean',
+            ocean_desc: 'Whales & surfing',
+            gallery: '📸 Gallery',
+            tours_title: 'Expeditions',
+            tour1: 'Ring of Fire',
+            tour2: 'Valley of Geysers',
+            tour3: 'Russkaya Bay',
+            reviews_title: '⭐ Reviews',
+            review1: '"Incredible journey! Volcanoes are amazing."',
+            review2: '"The best trip of my life. Kamchatka is magic!"',
+            review3: '"Helicopter tour — unreal beauty."',
+            quiz_title: '✨ Quiz: What kind of traveler?',
+            quiz_question: 'What matters most?',
+            quiz_volcano: '🔥 Volcanoes',
+            quiz_geyser: '💧 Geysers',
+            quiz_ocean: '🌊 Ocean',
+            calc_title: '📊 Tour Calculator',
+            route_label: 'Route',
+            comfort_label: 'Comfort',
+            people_label: 'People',
+            days_label: 'Days',
+            heli_label: 'Helicopter',
+            season_label: 'Season',
+            opt_volcano: 'Ring of Fire',
+            opt_geyser: 'Valley of Geysers',
+            opt_bay: 'Russkaya Bay',
+            opt_base: 'Base',
+            opt_comfort: 'Comfort+',
+            opt_premium: 'Premium',
+            opt_no: 'No',
+            opt_yes: 'Yes (+39,000 ₽)',
+            opt_low: 'May/Oct',
+            opt_mid: 'Jun/Sep',
+            opt_high: 'Jul-Aug',
+            recalc: 'Recalculate',
+            sum_route: 'Route',
+            sum_extra: 'Comfort/season',
+            sum_group: 'Group',
+            sum_heli: 'Helicopter',
+            total_label: 'Total',
+            book: 'Book now',
+            send: 'Send request',
+            close: 'Close',
+            footer: '© 2026 Kamchatka Travel — PWA'
         }
-
-        // ---------- АНИМАЦИЯ СЛОВА ----------
-        const rotatingWord = document.getElementById('rotatingWord');
-        if (rotatingWord) {
-            const words = ['Камчатка', 'Kamchatka', 'Kamtschatka'];
-            let wordIndex = 0, letterIndex = 0, isDeleting = false;
-            function typeWord() {
-                const currentWord = words[wordIndex];
-                if (!isDeleting && letterIndex <= currentWord.length) {
-                    rotatingWord.textContent = currentWord.substring(0, letterIndex);
-                    letterIndex++;
-                    setTimeout(typeWord, 100);
-                } else if (isDeleting && letterIndex >= 0) {
-                    rotatingWord.textContent = currentWord.substring(0, letterIndex);
-                    letterIndex--;
-                    setTimeout(typeWord, 50);
-                } else if (letterIndex === currentWord.length + 1) {
-                    isDeleting = true;
-                    setTimeout(typeWord, 800);
-                } else if (letterIndex === -1) {
-                    isDeleting = false;
-                    wordIndex = (wordIndex + 1) % words.length;
-                    setTimeout(typeWord, 200);
-                }
-            }
-            typeWord();
-        }
-
-        // ---------- СКРОЛЛ К FEATURES ----------
-        const exploreBtn = document.getElementById('exploreBtn');
-        if (exploreBtn) exploreBtn.onclick = () => document.getElementById('features').scrollIntoView({ behavior: 'smooth' });
-
-        // ---------- МОДАЛЬНОЕ ОКНО (все кнопки бронирования) ----------
-        const modal = document.getElementById('bookingModal');
-        function openModal() { if (modal) modal.classList.add('active'); }
-        function closeModalFunc() { if (modal) modal.classList.remove('active'); }
-
-        const headerBtn = document.getElementById('bookHeaderBtn');
-        const heroBtn = document.getElementById('bookHeroBtn');
-        const calcBtn = document.getElementById('bookFromCalc');
-        const tourBtns = document.querySelectorAll('.book-tour-btn');
-        
-        if (headerBtn) headerBtn.onclick = openModal;
-        if (heroBtn) heroBtn.onclick = openModal;
-        if (calcBtn) calcBtn.onclick = openModal;
-        tourBtns.forEach(btn => { btn.onclick = openModal; });
-
-        const closeBtn = document.getElementById('closeModal');
-        if (closeBtn) closeBtn.onclick = closeModalFunc;
-
-        // ---------- КАЛЬКУЛЯТОР ----------
-        const prices = { volcano: 89000, geyser: 124500, bay: 67300 };
-        const comfortMult = { base: 1, comfort: 1.32, premium: 1.85 };
-        const seasonMult = { low: 0.88, mid: 1.0, high: 1.22 };
-        function updateTotal() {
-            const route = document.getElementById('route').value;
-            const comfort = document.getElementById('comfort').value;
-            let people = Math.max(1, parseInt(document.getElementById('people').value) || 1);
-            let days = Math.max(3, parseInt(document.getElementById('days').value) || 7);
-            let heli = document.getElementById('heli').value === 'yes' ? 39000 : 0;
-            let season = document.getElementById('season').value;
-            let totalRub = (prices[route] / 7) * days * comfortMult[comfort] * seasonMult[season] + heli;
-            let finalRub = totalRub * people * (people >= 4 ? 0.94 : 1) * (people >= 6 ? 0.9 : 1);
-            finalRub = Math.round(finalRub);
-            document.getElementById('sumRoute').innerHTML = document.querySelector('#route option:checked')?.text || '—';
-            document.getElementById('sumExtra').innerHTML = (document.querySelector('#comfort option:checked')?.text || '—') + ' / ' + (document.querySelector('#season option:checked')?.text || '—');
-            document.getElementById('sumGroup').innerHTML = people + ' чел · ' + days + ' дн';
-            document.getElementById('sumHeli').innerHTML = heli ? 'Вертолёт ✓' : 'Нет';
-            document.getElementById('totalPrice').innerHTML = finalRub.toLocaleString() + ' ₽';
-        }
-        const recalcBtn = document.getElementById('recalcBtn');
-        if (recalcBtn) recalcBtn.onclick = updateTotal;
-        ['route','comfort','people','days','heli','season'].forEach(id => {
-            const el = document.getElementById(id);
-            if (el) el.addEventListener('change', updateTotal);
+    };
+    let currentLang = localStorage.getItem('lang') || 'ru';
+    function applyLang() {
+        const t = translations[currentLang];
+        if (!t) return;
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (t[key]) el.textContent = t[key];
         });
+        document.querySelectorAll('#route option, #comfort option, #heli option, #season option').forEach(opt => {
+            const key = opt.getAttribute('data-i18n');
+            if (key && t[key]) opt.textContent = t[key];
+        });
+        document.getElementById('kicker').textContent = currentLang === 'ru' ? '✦ ДИКАЯ ПРИРОДА ✦' : '✦ WILD NATURE ✦';
+        document.getElementById('heroSub').textContent = currentLang === 'ru' ? 'Вулканы, гейзеры, океан — путешествие на другую планету' : 'Volcanoes, geysers, ocean — a journey to another planet';
+        document.getElementById('weatherTemp').innerHTML = currentLang === 'ru' ? '🌡️ 1°C • Петропавловск' : '🌡️ 1°C • Petropavlovsk';
         updateTotal();
+    }
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.onclick = () => {
+            currentLang = btn.dataset.lang;
+            localStorage.setItem('lang', currentLang);
+            applyLang();
+        };
+    });
+    applyLang();
 
-        // ---------- КВИЗ ----------
-        let points = { volcano: 0, geyser: 0, bay: 0 };
-        document.querySelectorAll('.quiz-btn').forEach(btn => {
-            btn.onclick = () => {
-                points[btn.dataset.points]++;
-                let max = Object.keys(points).reduce((a,b) => points[a] > points[b] ? a : b);
-                let result = '';
-                if (max === 'volcano') result = '🔥 Ты — исследователь вулканов! Тебе подойдёт тур "Огненное кольцо"';
-                else if (max === 'geyser') result = '💧 Ты — любитель релакса! Твой выбор — "Долина гейзеров"';
-                else result = '🌊 Ты — морской авантюрист! "Бухта Русская" ждёт тебя';
-                document.getElementById('quizResult').innerHTML = result;
-            };
-        });
+    // Тема
+    const themeSwitch = document.getElementById('themeSwitch');
+    const root = document.documentElement;
+    root.setAttribute('data-theme', localStorage.getItem('theme') || 'dark');
+    themeSwitch.onclick = () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+    };
 
-        // ---------- ГАЛЕРЕЯ (КОПИРОВАНИЕ) ----------
-        document.querySelectorAll('.gallery-item').forEach(el => {
-            el.onclick = () => {
-                const text = el.dataset.copy || 'Камчатка';
-                navigator.clipboard.writeText(text);
-                alert('📸 Скопировано: ' + text);
-            };
-        });
-
-        // ---------- ОТПРАВКА ЗАЯВКИ В TELEGRAM (с обработкой ошибок) ----------
-        const submitBtn = document.getElementById('submitBooking');
-        if (submitBtn) {
-            submitBtn.onclick = async () => {
-                const name = document.getElementById('userName').value.trim();
-                const phone = document.getElementById('userPhone').value.trim();
-                if (!name) {
-                    alert('Введите ваше имя');
-                    return;
-                }
-                if (!phone) {
-                    alert('Введите номер телефона');
-                    return;
-                }
-                const route = document.getElementById('sumRoute')?.innerText || 'не выбран';
-                const total = document.getElementById('totalPrice')?.innerText || '0 ₽';
-                const message = `🔥 Новая заявка с сайта Kamchatka!\n\n👤 Имя: ${name}\n📞 Телефон: ${phone}\n🗺️ Маршрут: ${route}\n💰 Сумма: ${total}`;
-                try {
-                    const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ chat_id: CHAT_ID, text: message })
-                    });
-                    const data = await response.json();
-                    if (data.ok) {
-                        alert('✅ Заявка отправлена в Telegram! Мы свяжемся с вами.');
-                        modal.classList.remove('active');
-                        document.getElementById('userName').value = '';
-                        document.getElementById('userPhone').value = '';
-                    } else {
-                        throw new Error(data.description || 'Ошибка Telegram');
-                    }
-                } catch (error) {
-                    console.error(error);
-                    // Если не отправилось (нет интернета, блокировка, локальный файл) — показываем сообщение и сохраняем заявку локально
-                    alert('❌ Не удалось отправить заявку в Telegram, но она сохранена. Мы свяжемся с вами вручную.');
-                    modal.classList.remove('active');
-                    document.getElementById('userName').value = '';
-                    document.getElementById('userPhone').value = '';
-                }
-            };
+    // Анимация слова
+    const rotatingWord = document.getElementById('rotatingWord');
+    const words = ['Камчатка', 'Kamchatka', 'Kamtschatka'];
+    let wordIndex = 0, letterIndex = 0, isDeleting = false;
+    function typeWord() {
+        const currentWord = words[wordIndex];
+        if (!isDeleting && letterIndex <= currentWord.length) {
+            rotatingWord.textContent = currentWord.substring(0, letterIndex);
+            letterIndex++;
+            setTimeout(typeWord, 100);
+        } else if (isDeleting && letterIndex >= 0) {
+            rotatingWord.textContent = currentWord.substring(0, letterIndex);
+            letterIndex--;
+            setTimeout(typeWord, 50);
+        } else if (letterIndex === currentWord.length + 1) {
+            isDeleting = true;
+            setTimeout(typeWord, 800);
+        } else if (letterIndex === -1) {
+            isDeleting = false;
+            wordIndex = (wordIndex + 1) % words.length;
+            setTimeout(typeWord, 200);
         }
+    }
+    typeWord();
 
-        // ---------- PWA УСТАНОВКА ----------
-        let deferredPrompt;
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredPrompt = e;
-            const banner = document.getElementById('installBanner');
-            if (banner) {
-                banner.style.display = 'flex';
-                banner.onclick = () => {
-                    if (deferredPrompt) {
-                        deferredPrompt.prompt();
-                        deferredPrompt.userChoice.then(() => banner.style.display = 'none');
-                    }
-                };
+    // Скролл
+    document.getElementById('exploreBtn').onclick = () => document.getElementById('features').scrollIntoView({ behavior: 'smooth' });
+
+    // Калькулятор
+    const prices = { volcano: 89000, geyser: 124500, bay: 67300 };
+    const comfortMult = { base: 1, comfort: 1.32, premium: 1.85 };
+    const seasonMult = { low: 0.88, mid: 1.0, high: 1.22 };
+    function updateTotal() {
+        const route = document.getElementById('route').value;
+        const comfort = document.getElementById('comfort').value;
+        let people = Math.max(1, parseInt(document.getElementById('people').value) || 1);
+        let days = Math.max(3, parseInt(document.getElementById('days').value) || 7);
+        let heli = document.getElementById('heli').value === 'yes' ? 39000 : 0;
+        let season = document.getElementById('season').value;
+        let totalRub = (prices[route] / 7) * days * comfortMult[comfort] * seasonMult[season] + heli;
+        let finalRub = totalRub * people * (people >= 4 ? 0.94 : 1) * (people >= 6 ? 0.9 : 1);
+        finalRub = Math.round(finalRub);
+        document.getElementById('sumRoute').innerHTML = document.querySelector('#route option:checked')?.text || '—';
+        document.getElementById('sumExtra').innerHTML = (document.querySelector('#comfort option:checked')?.text || '—') + ' / ' + (document.querySelector('#season option:checked')?.text || '—');
+        document.getElementById('sumGroup').innerHTML = people + ' чел · ' + days + ' дн';
+        document.getElementById('sumHeli').innerHTML = heli ? 'Вертолёт ✓' : 'Нет';
+        document.getElementById('totalPrice').innerHTML = finalRub.toLocaleString() + ' ₽';
+    }
+    document.getElementById('recalcBtn').onclick = updateTotal;
+    ['route','comfort','people','days','heli','season'].forEach(id => {
+        document.getElementById(id).addEventListener('change', updateTotal);
+    });
+    updateTotal();
+
+    // Квиз
+    let points = { volcano: 0, geyser: 0, bay: 0 };
+    document.querySelectorAll('.quiz-btn').forEach(btn => {
+        btn.onclick = () => {
+            points[btn.dataset.points]++;
+            let max = Object.keys(points).reduce((a,b) => points[a] > points[b] ? a : b);
+            let result = '';
+            if (max === 'volcano') result = '🔥 Ты — исследователь вулканов! Тебе подойдёт тур "Огненное кольцо"';
+            else if (max === 'geyser') result = '💧 Ты — любитель релакса! Твой выбор — "Долина гейзеров"';
+            else result = '🌊 Ты — морской авантюрист! "Бухта Русская" ждёт тебя';
+            document.getElementById('quizResult').innerHTML = result;
+        };
+    });
+
+    // Галерея
+    document.querySelectorAll('.gallery-item').forEach(el => {
+        el.onclick = () => {
+            navigator.clipboard.writeText(el.dataset.copy || 'Камчатка');
+            alert('📸 Скопировано: ' + (el.dataset.copy || 'Камчатка'));
+        };
+    });
+
+    // Сохранение заявки
+    document.getElementById('submitBooking').onclick = () => {
+        const name = document.getElementById('userName').value.trim();
+        const phone = document.getElementById('userPhone').value.trim();
+        if (!name) { alert('Введите ваше имя'); return; }
+        if (!phone) { alert('Введите номер телефона'); return; }
+        const route = document.getElementById('sumRoute')?.innerText || 'не выбран';
+        const total = document.getElementById('totalPrice')?.innerText || '0 ₽';
+        let requests = JSON.parse(localStorage.getItem('kamchatka_requests') || '[]');
+        requests.push({ date: new Date().toLocaleString(), name, phone, route, total });
+        localStorage.setItem('kamchatka_requests', JSON.stringify(requests));
+        alert('✅ Заявка сохранена! Мы свяжемся с вами.');
+        closeModal();
+        document.getElementById('userName').value = '';
+        document.getElementById('userPhone').value = '';
+    };
+
+    // PWA
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        const banner = document.getElementById('installBanner');
+        banner.style.display = 'flex';
+        banner.onclick = () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then(() => banner.style.display = 'none');
             }
-        });
-        if (/iPhone|iPad|iPod/.test(navigator.userAgent)) {
-            const banner = document.getElementById('installBanner');
-            if (banner) {
-                banner.innerHTML = '📱 Нажмите "Поделиться" → "На экран «Домой»"';
-                banner.style.display = 'flex';
-            }
-        }
-    })();
+        };
+    });
+    if (/iPhone|iPad|iPod/.test(navigator.userAgent)) {
+        document.getElementById('installBanner').innerHTML = '📱 Нажмите "Поделиться" → "На экран «Домой»"';
+        document.getElementById('installBanner').style.display = 'flex';
+    }
 </script>
 </body>
 </html>
