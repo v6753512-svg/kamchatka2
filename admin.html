@@ -2,47 +2,45 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>Админ-панель</title>
+    <title>Админка</title>
     <style>
-        body { background: #0a0a0a; color: #fff; font-family: sans-serif; padding: 20px; }
-        .login-box { max-width: 300px; margin: 50px auto; background: #111; padding: 20px; border-radius: 20px; text-align: center; }
-        input, button { width: 100%; padding: 10px; margin-top: 10px; border-radius: 30px; border: none; }
-        button { background: #D8B06A; cursor: pointer; font-weight: bold; }
+        body { background: #0a0a0a; color: #eee; font-family: sans-serif; padding: 20px; }
+        .login { max-width: 300px; margin: 50px auto; background: #111; padding: 20px; border-radius: 20px; text-align: center; }
+        input, button { width: 100%; padding: 10px; margin: 10px 0; border-radius: 30px; border: none; }
+        button { background: #D8B06A; font-weight: bold; cursor: pointer; }
         table { width: 100%; border-collapse: collapse; margin-top: 20px; background: #111; }
         th, td { border: 1px solid #333; padding: 8px; text-align: left; }
-        .actions { margin: 20px 0; }
-        .actions button { width: auto; display: inline-block; margin-right: 10px; }
     </style>
 </head>
 <body>
-<div id="login">
-    <div class="login-box">
-        <h2>Вход</h2>
-        <input type="password" id="pwd" placeholder="Пароль">
-        <button id="loginBtn">Войти</button>
-    </div>
+
+<div id="loginBlock" class="login">
+    <h2>Вход</h2>
+    <input type="password" id="pwd" placeholder="Пароль">
+    <button id="loginBtn">Войти</button>
 </div>
-<div id="admin" style="display:none;">
+
+<div id="adminBlock" style="display:none;">
     <h2>Заявки</h2>
-    <div class="actions">
-        <button id="refreshBtn">Обновить</button>
-        <button id="csvBtn">Скачать CSV</button>
-        <button id="clearBtn">Очистить всё</button>
-    </div>
-    <div id="table"></div>
+    <button id="refreshBtn">Обновить</button>
+    <button id="csvBtn">Скачать CSV</button>
+    <button id="clearBtn">Очистить всё</button>
+    <div id="tableDiv"></div>
 </div>
+
 <script>
-    const loginDiv = document.getElementById('login');
-    const adminDiv = document.getElementById('admin');
+    const correctPassword = '04011333';
+    const loginDiv = document.getElementById('loginBlock');
+    const adminDiv = document.getElementById('adminBlock');
     const pwdInput = document.getElementById('pwd');
     const loginBtn = document.getElementById('loginBtn');
     const refreshBtn = document.getElementById('refreshBtn');
     const csvBtn = document.getElementById('csvBtn');
     const clearBtn = document.getElementById('clearBtn');
-    const tableDiv = document.getElementById('table');
+    const tableDiv = document.getElementById('tableDiv');
 
     loginBtn.onclick = function() {
-        if (pwdInput.value === '04011333') {
+        if (pwdInput.value === correctPassword) {
             loginDiv.style.display = 'none';
             adminDiv.style.display = 'block';
             showRequests();
@@ -60,9 +58,9 @@
         }
         let html = '<table><th>Дата</th><th>Имя</th><th>Телефон</th><th>Маршрут</th><th>Сумма</th></tr>';
         for (let r of requests) {
-            html += `<tr><td>${r.date || ''}</td><td>${r.name}</td><td>${r.phone}</td><td>${r.route || ''}</td><td>${r.total || ''}</td></table>`;
+            html += `<tr><td>${r.date || ''}</td><td>${r.name}</td><td>${r.phone}</td><td>${r.route || ''}</td><td>${r.total || ''}</td></tr>`;
         }
-        tableDiv.innerHTML = html;
+        tableDiv.innerHTML = '<table>' + html + '</table>';
     }
 
     refreshBtn.onclick = showRequests;
@@ -71,28 +69,26 @@
         if (confirm('Удалить все заявки?')) {
             localStorage.setItem('kamchatka_requests', '[]');
             showRequests();
-            alert('Заявки удалены');
+            alert('Удалено');
         }
     };
 
     csvBtn.onclick = function() {
         const requests = JSON.parse(localStorage.getItem('kamchatka_requests') || '[]');
-        if (requests.length === 0) {
-            alert('Нет заявок для экспорта');
-            return;
-        }
+        if (requests.length === 0) { alert('Нет данных'); return; }
         let csv = "Дата,Имя,Телефон,Маршрут,Сумма\n";
         for (let r of requests) {
             csv += `"${r.date || ''}","${r.name}","${r.phone}","${r.route || ''}","${r.total || ''}"\n`;
         }
         const blob = new Blob([csv], {type: 'text/csv'});
-        const link = document.createElement('a');
-        link.href = URL.createObjectURL(blob);
-        link.download = 'kamchatka_requests.csv';
-        link.click();
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'kamchatka_requests.csv';
+        a.click();
         URL.revokeObjectURL(blob);
         alert('CSV скачан');
     };
 </script>
+
 </body>
 </html>
