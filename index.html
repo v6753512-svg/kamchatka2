@@ -13,7 +13,6 @@
             overflow-x: hidden;
             transition: background 0.2s, color 0.2s;
         }
-        /* светлая тема (будет переключаться через атрибут) */
         html[data-theme="light"] body {
             background: #f5f5f5;
             color: #111;
@@ -78,6 +77,8 @@
         .hero .kicker { color: #D8B06A; letter-spacing: 6px; font-size: 0.8rem; margin-bottom: 1rem; }
         .float-num { position: absolute; font-size: 8rem; font-weight: 900; color: #D8B06A; opacity: 0.05; animation: float 20s infinite linear; pointer-events: none; }
         @keyframes float { 0% { transform: translate(0,0) rotate(0deg); } 100% { transform: translate(30px, -30px) rotate(10deg); } }
+        .admin-link { text-align: center; margin: 20px 0; font-size: 0.8rem; }
+        .admin-link a { color: #D8B06A; text-decoration: none; border-bottom: 1px solid; }
         footer { text-align: center; padding: 2rem; color: #666; font-size: 0.8rem; border-top: 1px solid rgba(255,255,255,0.1); }
         @media (max-width: 800px) { .grid-4, .gallery-grid, .tours-grid, .reviews-grid { grid-template-columns: repeat(2,1fr); } .calculator { grid-template-columns: 1fr; } }
         @media (max-width: 550px) { .grid-4, .gallery-grid, .tours-grid, .reviews-grid { grid-template-columns: 1fr; } }
@@ -186,6 +187,10 @@
             </div>
         </div>
     </div>
+</div>
+
+<div class="admin-link">
+    🔐 <a href="admin.html" target="_blank">Перейти в админ-панель</a> (пароль 04011333)
 </div>
 
 <footer id="footerText">© 2026 Kamchatka Travel — PWA</footer>
@@ -332,12 +337,12 @@
         document.getElementById('quizResult').innerHTML = result;
     }
 
-    // ---------- ГЛОБАЛЬНЫЕ ФУНКЦИИ ДЛЯ КНОПОК ----------
+    // ---------- ФУНКЦИИ ДЛЯ МОДАЛЬНОГО ОКНА И ОТПРАВКИ ----------
     function openModal() { document.getElementById('bookingModal').classList.add('active'); }
     function closeModal() { document.getElementById('bookingModal').classList.remove('active'); }
     function copyText(text) { navigator.clipboard.writeText(text); alert('📸 Скопировано: ' + text); }
 
-    // ---------- ОТПРАВКА ЗАЯВКИ ----------
+    // Функция отправки заявки (глобальная)
     function submitBooking() {
         const name = document.getElementById('userName').value.trim();
         const phone = document.getElementById('userPhone').value.trim();
@@ -364,9 +369,6 @@
     document.getElementById('bookingModal').addEventListener('click', function(e) {
         if (e.target === this) closeModal();
     });
-
-    // PWA (просто для демонстрации, без реальной установки)
-    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); });
 </script>
 </body>
 </html>
